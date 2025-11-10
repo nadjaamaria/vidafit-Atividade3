@@ -1,0 +1,255 @@
+/* ===============================
+   VIDAFIT - STYLE.CSS
+   =============================== */
+
+/* ---- VARIÁVEIS DE CORES ---- */
+:root {
+  --cor-primaria: #c0d6f3;
+  --cor-secundaria: #ffffff;
+  --cor-escura: #9ab9e2;
+  --cor-clara: #ffffff;
+  --cor-texto: #000000;
+  --cor-destaque: #000000;
+}
+
+/* ---- RESET BÁSICO ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--cor-clara);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* ---- CABEÇALHO ---- */
+header {
+  background-color: var(--cor-escura);
+  color: white;
+  padding: 15px 0;
+  box-shadow: 0 2px 8px rgba(54, 43, 43, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  margin: auto;
+}
+
+.logo a {
+  color: var(--cor-primaria);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--cor-primaria);
+}
+
+/* ---- MENU HAMBÚRGUER ---- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 5px;
+}
+
+/* ---- CONTEÚDO PRINCIPAL ---- */
+main {
+  width: 90%;
+  margin: 40px auto;
+  min-height: 70vh;
+}
+
+/* ---- SEÇÃO HERO (INÍCIO) ---- */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.6)),
+    url("../img/banner.jpg") center/cover no-repeat;
+  color: #000000;
+  border-radius: 12px;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.btn-primary {
+  background-color: var(--cor-primaria);
+  color: rgb(255, 255, 255);
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--cor-secundaria);
+}
+
+/* ---- CARDS (TREINOS) ---- */
+.cards {
+  text-align: center;
+}
+
+.cards h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  width: 280px;
+  vertical-align: top;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin-top: 10px;
+  color: var(--cor-destaque);
+}
+
+/* ---- FORMULÁRIO DE CADASTRO ---- */
+.form-cadastro {
+  background: white;
+  padding: 40px;
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-cadastro h2 {
+  text-align: center;
+  color: var(--cor-primaria);
+  margin-bottom: 25px;
+}
+
+.form-cadastro form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-cadastro label {
+  font-weight: 600;
+}
+
+.form-cadastro input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border-color 0.3s;
+}
+
+.form-cadastro input:focus {
+  border-color: var(--cor-primaria);
+  outline: none;
+}
+
+.mensagem-sucesso {
+  background: var(--cor-primaria);
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* ---- RODAPÉ ---- */
+footer {
+  background-color: var(--cor-escura);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}
+
+/* ---- RESPONSIVIDADE ---- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background-color: var(--cor-escura);
+    width: 100%;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+}
